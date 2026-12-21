@@ -15,9 +15,9 @@
   }
 
   const scopeLabels = {
-    widget: 'The explicit style reaches the first button.',
-    subtree: 'The local Theme reaches the three buttons in ExampleWidget.',
-    global: 'The app-wide theme reaches buttons on both routes.'
+    widget: 'Only the Typography button gets the new style.',
+    subtree: 'All three Study Planner buttons use the local Theme. Open plan keeps its original style.',
+    global: 'All four buttons on both screens use the app theme.'
   };
   bindSegmented('[data-scope-control]', button => {
     const scope = button.dataset.scope;
@@ -48,6 +48,91 @@
     document.querySelector('[data-state-result]').textContent =
       `states = {${[...states].join(', ')}}\noverlayColor = ${style}`;
   });
+
+  const planner = document.querySelector('[data-planner]');
+  if (planner) {
+    const mode = planner.querySelector('[data-planner-mode]');
+    const scroller = planner.querySelector('.planner-scroll');
+    const form = planner.querySelector('[data-planner-form]');
+    const field = form.querySelector('input');
+    const error = form.querySelector('#planner-error');
+    const clear = form.querySelector('[data-planner-clear]');
+    const filter = planner.querySelector('[data-planner-filter]');
+    const list = planner.querySelector('[data-planner-list]');
+    const count = planner.querySelector('[data-planner-count]');
+    const progress = planner.querySelector('[data-planner-progress]');
+    const empty = planner.querySelector('[data-planner-empty]');
+
+    function updateTasks() {
+      const openOnly = filter.getAttribute('aria-pressed') === 'true';
+      let complete = 0;
+      for (const row of list.children) {
+        const done = row.querySelector('input').checked;
+        if (done) complete++;
+        row.hidden = openOnly && done;
+      }
+      const total = list.children.length;
+      const summary = `${complete} of ${total} complete`;
+      if (count.textContent !== summary) count.textContent = summary;
+      progress.max = total;
+      progress.value = complete;
+      empty.hidden = !openOnly || complete !== total;
+    }
+
+    function hideFieldError() {
+      error.hidden = true;
+      field.removeAttribute('aria-invalid');
+      clear.disabled = field.value.length === 0;
+    }
+
+    mode.addEventListener('click', () => {
+      const switchToDark = planner.dataset.mode !== 'dark';
+      planner.dataset.mode = switchToDark ? 'dark' : 'light';
+      mode.textContent = switchToDark ? 'Light mode' : 'Dark mode';
+    });
+    scroller.addEventListener('scroll', () => {
+      planner.toggleAttribute('data-scrolled', scroller.scrollTop > 0);
+    }, { passive: true });
+    filter.addEventListener('click', () => {
+      filter.setAttribute('aria-pressed', String(filter.getAttribute('aria-pressed') !== 'true'));
+      updateTasks();
+    });
+    list.addEventListener('change', event => {
+      updateTasks();
+      if (event.target.closest('li').hidden) filter.focus();
+    });
+    field.addEventListener('input', hideFieldError);
+    clear.addEventListener('click', () => {
+      field.value = '';
+      hideFieldError();
+      field.focus();
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = field.value.trim();
+      if (!name) {
+        field.setAttribute('aria-invalid', 'true');
+        error.hidden = false;
+        field.focus();
+        return;
+      }
+
+      const row = document.createElement('li');
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      const taskName = document.createElement('span');
+      checkbox.type = 'checkbox';
+      taskName.textContent = name;
+      label.append(checkbox, taskName);
+      row.append(label);
+      list.append(row);
+      updateTasks();
+
+      field.value = '';
+      hideFieldError();
+      field.focus();
+    });
+  }
 
   const recordings = window.THEME_RECORDINGS || {};
 
