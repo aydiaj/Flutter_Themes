@@ -112,7 +112,7 @@
   <div class="hero-copy">
     <span class="eyebrow">SICT235 · FLUTTER THEMES WORKSHOP</span>
     <h1>Build a consistent<br><em>Flutter theme.</em></h1>
-    <p>Use Material 3 color roles and text styles, then apply them to icons and buttons across an app.</p>
+    <p>Practice Material 3 theming, then bring the color, typography, and component styles together in a study planner.</p>
     <div class="hero-tags"><span>ThemeData</span><span>ColorScheme</span><span>WidgetStateProperty</span></div>
   </div>
 </div>
@@ -128,6 +128,11 @@
 </div>
 <div class="concept-card s06-talk"><div class="concept-mascot"><img alt="Dash" loading="lazy" src="images/dash-study-mascot.webp" width="150" height="150"></div>
   <div class="concept-speech"><h3>Start with the same widget tree</h3><p><code>ExampleApp</code> builds a <code>MaterialApp</code>. Its home is <code>ExamplePage</code>, a <code>Scaffold</code> containing an <code>AppBar</code> and <code>ExampleWidget</code>. Change the sample body as you move between exercises.</p></div>
+</div>
+<div class="lab-panel">
+  <h2>See the theme in an app</h2>
+  <p>Try the same theme on a Study Planner screen where you can add tasks, mark them done, and switch between light and dark mode.</p>
+  <button type="button" class="footer-btn secondary" data-go-step="9">Try the Study Planner</button>
 </div>
 <div class="lab-panel"><h2>Run the starter</h2>
   <p>Copy the code into <code>lib/main.dart</code> of a Flutter project you can already run, or load the workshop’s original Flutter pad. At first, all three buttons use the default theme.</p>
@@ -294,17 +299,37 @@ final bodyTheme = Theme(
   <p>Set <code>body: bodyTheme</code> on the <code>Scaffold</code>. Use <code>Theme.of(context).copyWith(...)</code> to keep the rest of the parent theme.</p>
 </div>
 <div class="lab-panel"><h2>Compare scope</h2>
-  <p>In this diagram, change where the same button style is declared. The second route is a sibling of the first body.</p>
+  <p>Move the same <code>ElevatedButton</code> style from one button to the Study Planner body, then to the app theme. Compare the buttons on both screens.</p>
   <fieldset class="segmented" data-scope-control><legend>Style location</legend>
     <button type="button" data-scope="widget" aria-pressed="true">First widget</button>
     <button type="button" data-scope="subtree" aria-pressed="false">Local Theme</button>
     <button type="button" data-scope="global" aria-pressed="false">MaterialApp</button>
   </fieldset>
   <div class="scope-preview">
-    <div><h3>ExampleWidget</h3><div class="sample-buttons"><span data-target="first">First</span><span data-target="second">Second</span><span data-target="third">Third</span></div></div>
-    <div><h3>Other route</h3><div class="sample-buttons"><span data-target="other">Continue</span></div></div>
+    <div class="planner-screen">
+      <div class="planner-screen-bar">Study Planner</div>
+      <div class="planner-screen-body">
+        <h3>Practice tasks</h3>
+        <ul class="scope-tasks">
+          <li><span>Typography</span><span class="preview-button is-styled" data-target="first">Start</span></li>
+          <li><span>Color roles</span><span class="preview-button" data-target="second">Start</span></li>
+          <li><span>Component themes</span><span class="preview-button" data-target="third">Start</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="planner-screen">
+      <div class="planner-screen-bar">Saved plans</div>
+      <div class="planner-screen-body">
+        <h3>Flutter · SICT235</h3>
+        <div class="scope-plan">
+          <strong>This week’s practice</strong>
+          <span>3 tasks</span>
+          <span class="preview-button" data-target="other">Open plan</span>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="demo-note" data-scope-output aria-live="polite">The explicit style reaches the first button.</p>
+  <p class="demo-note" data-scope-output aria-live="polite">Only the Typography button gets the new style.</p>
 </div>
 <div class="check-card">
       <h3>If a button still has its own style, which background color wins for that button?</h3><div class="answer-buttons"><button type="button" data-correct="true" aria-pressed="false">The explicit widget background</button><button type="button" data-correct="false" aria-pressed="false">The shared background always wins</button></div>
@@ -379,10 +404,28 @@ AppBar(
     <button type="button" data-palette="dark" aria-pressed="false">Dark</button>
   </fieldset>
   <div class="role-preview" data-role-preview data-mode="light">
-    <div class="role-primary"><strong>primary</strong><span>onPrimary text</span></div>
-    <div class="role-surface"><strong>surface</strong><span>onSurface text</span></div>
+    <div class="planner-screen">
+      <div class="planner-screen-bar">Study Planner</div>
+      <div class="planner-screen-body">
+        <div class="planner-progress">
+          <h3>This week’s practice</h3>
+          <p>1 of 4 complete</p>
+          <progress value="1" max="4" aria-label="Tasks completed"></progress>
+        </div>
+        <div class="planner-screen-row">
+          <h3>Practice tasks</h3>
+          <span class="preview-button is-styled">Add task</span>
+        </div>
+        <ul class="scope-tasks"><li>Apply a color scheme</li></ul>
+      </div>
+    </div>
+    <dl class="role-pairs">
+      <div><dt>Page and text</dt><dd><code>surface</code> + <code>onSurface</code></dd></div>
+      <div><dt>Progress card and text</dt><dd><code>primaryContainer</code> + <code>onPrimaryContainer</code></dd></div>
+      <div><dt>Add task button and label</dt><dd><code>primary</code> + <code>onPrimary</code></dd></div>
+    </dl>
   </div>
-  <p class="demo-note">The browser swatches show role pairings. Use the Flutter exercise to see the generated palette.</p>
+  <p class="demo-note">Switch between Light and Dark to see how each pair changes in the same screen.</p>
   <div class="lab-actions">
       <button type="button" class="load-dartpad" data-activity="global-theme">Load DartPad</button>
       <a class="external-dartpad" data-activity="global-theme" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
@@ -669,8 +712,18 @@ elevatedButtonTheme: ElevatedButtonThemeData(style: style),</code></pre>
     <button type="button" data-states="hovered pressed" aria-pressed="false">Hover + Press</button>
     <button type="button" data-states="disabled" aria-pressed="false">Disabled</button>
   </fieldset>
-  <div class="state-stage"><span class="state-example" data-state-button>Preview</span><pre aria-live="polite" data-state-result>states = {}
-overlayColor = null (use default styling)</pre></div>
+  <div class="state-stage">
+    <div class="planner-screen">
+      <div class="planner-screen-bar">Study Planner</div>
+      <div class="planner-screen-body">
+        <h3>New task</h3>
+        <div class="preview-field">Review local themes</div>
+        <span class="state-example" data-state-button>Add task</span>
+      </div>
+    </div>
+    <pre aria-live="polite" data-state-result>states = {}
+overlayColor = null (use default styling)</pre>
+  </div>
   <p class="demo-note">These controls simulate the resolver so phone users can test hovered and focused states too.</p>
   <div class="lab-actions">
       <button type="button" class="load-dartpad" data-activity="button-states">Load DartPad</button>
@@ -961,6 +1014,375 @@ final theme = ThemeData(
       <span class="duration">Verify</span></div>
       <h1 class="section-heading" tabindex="-1">Check your themed screen</h1><p class="chapter-lead">Use these checks on your own screen before you add more component overrides.</p>
 <div class="lab-panel">
+  <h2>Study Planner</h2>
+  <p>Try adding a task, completing one, and switching to dark mode. Submit an empty task to see the error style, and scroll the planner to see the app bar change.</p>
+  <div class="planner-preview" data-planner>
+    <header class="planner-bar">
+      <span>Study Planner</span>
+      <button class="planner-mode" type="button" data-planner-mode>Dark mode</button>
+    </header>
+    <div class="planner-scroll" tabindex="0" role="region" aria-label="Study Planner content">
+      <div class="planner-content">
+        <div class="planner-progress">
+          <span>Flutter · SICT235</span>
+          <h3>This week’s practice</h3>
+          <p role="status" data-planner-count>1 of 4 complete</p>
+          <progress data-planner-progress aria-label="Tasks completed" max="4" value="1"></progress>
+        </div>
+        <form class="planner-form" data-planner-form>
+          <label for="planner-task">New task</label>
+          <input type="text" id="planner-task" placeholder="e.g. Compare light and dark themes" aria-describedby="planner-error">
+          <p id="planner-error" role="alert" hidden>Enter a task name.</p>
+          <div class="planner-actions">
+            <button type="submit" class="planner-primary">Add task</button>
+            <button type="button" class="planner-text" data-planner-clear disabled>Clear</button>
+          </div>
+        </form>
+        <div class="planner-list-heading">
+          <h3>Practice tasks</h3>
+          <button type="button" class="planner-outlined" data-planner-filter aria-pressed="false">Open tasks only</button>
+        </div>
+        <ul class="planner-tasks" data-planner-list>
+          <li><label><input type="checkbox" checked><span>Compare the typography roles</span></label></li>
+          <li><label><input type="checkbox"><span>Apply a color scheme</span></label></li>
+          <li><label><input type="checkbox"><span>Style a button when pressed</span></label></li>
+          <li><label><input type="checkbox"><span>Test the screen in dark mode</span></label></li>
+        </ul>
+        <p data-planner-empty hidden>All tasks are complete.</p>
+      </div>
+    </div>
+  </div>
+  <p class="demo-note">Browser preview. Use the Flutter source to inspect the widget tree and experiment with the theme.</p>
+  <details>
+    <summary>Run the complete Flutter app</summary>
+    <p>After trying the preview, download or copy the complete <code>main.dart</code>. Put it in <code>lib/main.dart</code> of a Flutter project and run the project.</p>
+    <p>Then change the seed color in <code>buildWorkshopTheme()</code> and see what updates together. Change the progress icon’s local <code>IconTheme</code> and compare the two icons again.</p>
+    <p><a href="examples/reference.dart" download="main.dart">Download the complete main.dart</a></p>
+    <div class="inline-code-box">
+      <div class="lab-codebar"><span>Study Planner · lib/main.dart</span><button type="button" data-copy="study-planner-code">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="Study Planner Flutter source"><code>import &#x27;package:flutter/material.dart&#x27;;
+
+void main() =&gt; runApp(const ExampleApp());
+
+class ExampleApp extends StatefulWidget {
+  const ExampleApp({super.key});
+
+  @override
+  State&lt;ExampleApp&gt; createState() =&gt; _ExampleAppState();
+}
+
+class _ExampleAppState extends State&lt;ExampleApp&gt; {
+  ThemeMode _mode = ThemeMode.system;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: &#x27;Study Planner&#x27;,
+      theme: buildWorkshopTheme(Brightness.light),
+      darkTheme: buildWorkshopTheme(Brightness.dark),
+      themeMode: _mode,
+      home: ExamplePage(
+        onThemeChanged: (mode) =&gt; setState(() =&gt; _mode = mode),
+      ),
+    );
+  }
+}
+
+ThemeData buildWorkshopTheme(Brightness brightness) {
+  final scheme = ColorScheme.fromSeed(
+    seedColor: Colors.teal,
+    brightness: brightness,
+  );
+
+  WidgetStateProperty&lt;Color?&gt; buttonOverlay(Color ink) {
+    return WidgetStateProperty.resolveWith&lt;Color?&gt;((states) {
+      if (states.contains(WidgetState.disabled)) return null;
+      if (states.contains(WidgetState.pressed)) {
+        return ink.withValues(alpha: 0.18);
+      }
+      if (states.contains(WidgetState.hovered)) {
+        return ink.withValues(alpha: 0.10);
+      }
+      if (states.contains(WidgetState.focused)) {
+        return ink.withValues(alpha: 0.12);
+      }
+      return null;
+    });
+  }
+
+  final pressedText = WidgetStateProperty.resolveWith&lt;TextStyle?&gt;((states) {
+    if (states.contains(WidgetState.pressed)) {
+      return const TextStyle(fontWeight: FontWeight.bold);
+    }
+    return null;
+  });
+
+  OutlineInputBorder outline(Color color, {double width = 1}) {
+    return OutlineInputBorder(
+      borderSide: BorderSide(color: color, width: width),
+    );
+  }
+
+  return ThemeData(
+    colorScheme: scheme,
+    iconTheme: IconThemeData(color: scheme.primary, size: 30),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+      ).copyWith(
+        overlayColor: buttonOverlay(scheme.onPrimary),
+        textStyle: pressedText,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        side: BorderSide(color: scheme.outline),
+      ).copyWith(
+        overlayColor: buttonOverlay(scheme.primary),
+        textStyle: pressedText,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(foregroundColor: scheme.primary),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      enabledBorder: outline(scheme.outline),
+      focusedBorder: outline(scheme.primary, width: 2),
+      errorBorder: outline(scheme.error),
+      focusedErrorBorder: outline(scheme.error, width: 2),
+      disabledBorder: outline(scheme.outlineVariant),
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: scheme.primary,
+      selectionColor: scheme.primary.withValues(alpha: 0.24),
+      selectionHandleColor: scheme.primary,
+    ),
+    scaffoldBackgroundColor: scheme.surface,
+    appBarTheme: AppBarThemeData(
+      foregroundColor: scheme.onSurface,
+      actionsIconTheme: IconThemeData(color: scheme.primary),
+      backgroundColor: WidgetStateColor.resolveWith((states) {
+        return states.contains(WidgetState.scrolledUnder)
+            ? scheme.surfaceContainerHigh
+            : scheme.surface;
+      }),
+      surfaceTintColor: Colors.transparent,
+    ),
+  );
+}
+
+class ExamplePage extends StatelessWidget {
+  const ExamplePage({super.key, required this.onThemeChanged});
+
+  final ValueChanged&lt;ThemeMode&gt; onThemeChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(&#x27;Study Planner&#x27;),
+        actions: [
+          IconButton(
+            tooltip: isDark ? &#x27;Switch to light mode&#x27; : &#x27;Switch to dark mode&#x27;,
+            icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+            onPressed: () =&gt;
+                onThemeChanged(isDark ? ThemeMode.light : ThemeMode.dark),
+          ),
+        ],
+      ),
+      body: const ExampleWidget(),
+    );
+  }
+}
+
+class ExampleWidget extends StatefulWidget {
+  const ExampleWidget({super.key});
+
+  @override
+  State&lt;ExampleWidget&gt; createState() =&gt; _ExampleWidgetState();
+}
+
+class _ExampleWidgetState extends State&lt;ExampleWidget&gt; {
+  final _taskName = TextEditingController();
+  final _tasks = [
+    PracticeTask(&#x27;Compare the typography roles&#x27;, done: true),
+    PracticeTask(&#x27;Apply a color scheme&#x27;),
+    PracticeTask(&#x27;Style a button when pressed&#x27;),
+    PracticeTask(&#x27;Test the screen in dark mode&#x27;),
+  ];
+  bool _openOnly = false;
+  String? _taskError;
+
+  @override
+  void dispose() {
+    _taskName.dispose();
+    super.dispose();
+  }
+
+  void _addTask() {
+    final name = _taskName.text.trim();
+    if (name.isEmpty) {
+      setState(() =&gt; _taskError = &#x27;Enter a task name.&#x27;);
+      return;
+    }
+
+    setState(() {
+      _tasks.add(PracticeTask(name));
+      _taskName.clear();
+      _taskError = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme;
+    final text = theme.textTheme;
+    final completed = _tasks.where((task) =&gt; task.done).length;
+    final visibleTasks = _tasks.where((task) =&gt; !_openOnly || !task.done);
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: color.primaryContainer,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            IconTheme.merge(
+                              data: IconThemeData(
+                                color: color.onPrimaryContainer,
+                              ),
+                              child: const Icon(Icons.event_note_outlined),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              &#x27;Flutter · SICT235&#x27;,
+                              style: text.labelLarge?.copyWith(
+                                color: color.onPrimaryContainer,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          &#x27;This week’s practice&#x27;,
+                          style: text.headlineSmall?.copyWith(
+                            color: color.onPrimaryContainer,
+                          ),
+                        ),
+                        Text(
+                          &#x27;$completed of ${_tasks.length} complete&#x27;,
+                          style: text.bodyMedium?.copyWith(
+                            color: color.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        LinearProgressIndicator(
+                          value: completed / _tasks.length,
+                          semanticsLabel: &#x27;Tasks completed&#x27;,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                TextField(
+                  controller: _taskName,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) =&gt; _addTask(),
+                  onChanged: (_) =&gt; setState(() =&gt; _taskError = null),
+                  decoration: InputDecoration(
+                    labelText: &#x27;New task&#x27;,
+                    hintText: &#x27;e.g. Compare light and dark themes&#x27;,
+                    errorText: _taskError,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ElevatedButton(
+                      onPressed: _addTask,
+                      child: const Text(&#x27;Add task&#x27;),
+                    ),
+                    TextButton(
+                      onPressed: _taskName.text.isEmpty
+                          ? null
+                          : () =&gt; setState(() {
+                              _taskName.clear();
+                              _taskError = null;
+                            }),
+                      child: const Text(&#x27;Clear&#x27;),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(&#x27;Practice tasks&#x27;, style: text.titleMedium),
+                    OutlinedButton(
+                      onPressed: () =&gt; setState(() =&gt; _openOnly = !_openOnly),
+                      child: Text(_openOnly ? &#x27;Show all&#x27; : &#x27;Open tasks only&#x27;),
+                    ),
+                  ],
+                ),
+                if (visibleTasks.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20),
+                    child: Text(&#x27;All tasks are complete.&#x27;),
+                  ),
+                for (final task in visibleTasks)
+                  CheckboxListTile(
+                    key: ObjectKey(task),
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text(task.name, style: text.bodyMedium),
+                    value: task.done,
+                    onChanged: (done) =&gt; setState(() =&gt; task.done = done ?? false),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class PracticeTask {
+  PracticeTask(this.name, {this.done = false});
+
+  final String name;
+  bool done;
+}</code></pre>
+    </div>
+  </details>
+</div>
+<div class="lab-panel">
   <h2>What should be visible?</h2>
   <ul class="verification-list">
     <li>One light and one dark scheme generated from the same seed.</li>
@@ -970,12 +1392,9 @@ final theme = ThemeData(
     <li>An icon action with a tooltip and a button with a visible state change.</li>
     <li>Readable content in both light and dark themes.</li>
   </ul>
-  <details><summary>Finished example · open after your attempt</summary>
-  <p>Compare the themed screen with your work. The file runs in a Flutter project without third-party packages.</p>
-  <p><a href="examples/reference.dart" download="main.dart">Download the finished main.dart</a></p></details>
   <div class="lab-actions">
-      <button type="button" class="load-dartpad" data-activity="final-gallery">Load DartPad</button>
-      <a class="external-dartpad" data-activity="final-gallery" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      <button type="button" class="load-dartpad" data-activity="final-gallery">Load handout DartPad</button>
+      <a class="external-dartpad" data-activity="final-gallery" href="https://dartpad.dev/" target="_blank" rel="noopener">Open handout example in DartPad</a>
       </div>
       <div class="embed-slot" data-activity="final-gallery" aria-live="polite">
         <p class="embed-status">The handout’s final ColorScheme-only comparison. The editor loads when you request it.</p>
