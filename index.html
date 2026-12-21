@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#10283e" name="theme-color"/>
+<meta content="SICT235 guided workshop on Flutter themes, icons and Material button states." name="description"/>
+<link href="images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Flutter Themes Workshop | SICT235</title>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/session06-additions.css" rel="stylesheet"/>
+<script defer="" src="js/gists.js"></script>
+
+
+<link href="css/themes-workshop.css" rel="stylesheet"/>
+<script defer src="js/app.js"></script>
+<script defer src="js/recordings.js"></script>
+<script defer src="js/workshop.js"></script></head>
+<body><a class="skip-link" href="#content">Skip to lesson</a>
+<div class="app-shell">
+<div class="mobile-scrim" hidden="" id="scrim"></div>
+<aside aria-label="Codelab navigation" class="sidebar" id="sidebar">
+<div class="brand">
+<div aria-hidden="true" class="brand-icon"><svg height="27" viewbox="0 0 32 32" width="27">
+<path d="M17 3H28L9 22H1L17 3ZM13 24l8-8h-8l-4 4 4 4Zm3 3h11l-6-6-5 6Z" fill="currentColor"></path>
+</svg></div>
+<div><span class="brand-label">TVET CODELAB STUDIO</span><strong>Mobile Apps · PDB2</strong></div><button aria-label="Close navigation" class="icon-button sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<div class="sidebar-course"><span class="course-code">SICT235 · 2026–2027</span>
+<h2>Flutter Themes</h2>
+<p>Workshop / Colors · Type · Components</p>
+<div class="progress-summary"><span>Your progress</span><strong id="progressLabel">0 of 10</strong></div>
+<div aria-label="Session completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-track" id="progressbar" role="progressbar">
+<div id="progressFill"></div>
+</div>
+</div>
+<nav aria-label="Learning sections">
+<ol class="step-nav" id="stepList"><li class="nav-group">THEME FOUNDATIONS</li>
+
+      <li><button class="step-link" data-step="0" type="button" aria-current="step">
+        <span class="step-number">01</span>
+        <span class="step-nav-text">Start the workshop<small>Setup</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+
+      <li><button class="step-link" data-step="1" type="button" >
+        <span class="step-number">02</span>
+        <span class="step-nav-text">Widget and subtree styles<small>Part 1</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+
+      <li><button class="step-link" data-step="2" type="button" >
+        <span class="step-number">03</span>
+        <span class="step-nav-text">ColorScheme and app-wide themes<small>Part 1</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+
+      <li><button class="step-link" data-step="3" type="button" >
+        <span class="step-number">04</span>
+        <span class="step-nav-text">Style icons<small>Part 2</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+<li class="nav-group">TEXT AND BUTTONS</li>
+
+      <li><button class="step-link" data-step="4" type="button" >
+        <span class="step-number">05</span>
+        <span class="step-nav-text">Use the text theme<small>Recap</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+
+      <li><button class="step-link" data-step="5" type="button" >
+        <span class="step-number">06</span>
+        <span class="step-nav-text">Style button states<small>Part 3</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+
+      <li><button class="step-link" data-step="6" type="button" >
+        <span class="step-number">07</span>
+        <span class="step-nav-text">Reuse button styling<small>Part 3</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+<li class="nav-group">SELF-STUDY AND REVIEW</li>
+
+      <li><button class="step-link" data-step="7" type="button" >
+        <span class="step-number">08</span>
+        <span class="step-nav-text">TextField borders and selection<small>Self-study</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+
+      <li><button class="step-link" data-step="8" type="button" >
+        <span class="step-number">09</span>
+        <span class="step-nav-text">Scaffold and AppBar<small>Self-study</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li>
+
+      <li><button class="step-link" data-step="9" type="button" >
+        <span class="step-number">10</span>
+        <span class="step-nav-text">Final theme check<small>Verify</small></span>
+        <span class="step-check" aria-hidden="true">✓</span>
+      </button></li></ol>
+</nav>
+<div class="sidebar-bottom"><span class="status-dot"></span>Progress saved on this device<button class="reset-link" id="resetProgress" type="button">Reset progress</button></div>
+</aside>
+<div class="main-column">
+<header class="topbar"><button aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation" class="icon-button menu-toggle" id="menuToggle" type="button">☰</button>
+<div class="breadcrumbs">SICT235 <span>/</span> Flutter Codelabs <span>/</span> <b>Themes Workshop</b></div>
+<div class="top-actions"><span class="time-chip">Guided workshop</span><button aria-label="Toggle light or dark mode" class="icon-button" id="themeToggle" type="button"><span id="themeIcon">◐</span></button></div>
+</header>
+<main class="main-content" id="content" tabindex="-1"><section class="lesson-step" data-step="0" id="start" >
+<div class="hero s06-hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SICT235 · FLUTTER THEMES WORKSHOP</span>
+    <h1>Build a consistent<br><em>Flutter theme.</em></h1>
+    <p>Use Material 3 color roles and text styles, then apply them to icons and buttons across an app.</p>
+    <div class="hero-tags"><span>ThemeData</span><span>ColorScheme</span><span>WidgetStateProperty</span></div>
+  </div>
+</div>
+<div class="learning-grid essential">
+  <div class="learning-card"><h3>Guided workshop</h3>
+    <p>Style three buttons, move the style up the widget tree, and compare local and global themes. Then style icons and compare button states.</p>
+    <button type="button" class="footer-btn secondary go-step" data-go-step="1">Start with theme scope</button>
+  </div>
+  <div class="learning-card"><h3>Independent practice</h3>
+    <p>Use the same approach for input borders, text selection and the screen app bar when you finish the guided steps.</p>
+    <button type="button" class="footer-btn secondary go-step" data-go-step="7">Open self-study</button>
+  </div>
+</div>
+<div class="concept-card s06-talk"><div class="concept-mascot"><img alt="Dash" loading="lazy" src="images/dash-study-mascot.webp" width="150" height="150"></div>
+  <div class="concept-speech"><h3>Start with the same widget tree</h3><p><code>ExampleApp</code> builds a <code>MaterialApp</code>. Its home is <code>ExamplePage</code>, a <code>Scaffold</code> containing an <code>AppBar</code> and <code>ExampleWidget</code>. Change the sample body as you move between exercises.</p></div>
+</div>
+<div class="lab-panel"><h2>Run the starter</h2>
+  <p>Copy the code into <code>lib/main.dart</code> of a Flutter project you can already run, or load the workshop’s original Flutter pad. At first, all three buttons use the default theme.</p>
+  <div class="resource-actions"><a class="footer-btn secondary" href="examples/main.dart" download="main.dart">Download main.dart</a>
+  <a class="footer-btn secondary" href="resources/themes-workshop.pdf">Open workshop PDF</a></div>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>Flutter starter · lib/main.dart</span><button type="button" data-copy="starter-code">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="Flutter starter · lib/main.dart"><code>import &#x27;package:flutter/material.dart&#x27;;
+
+void main() =&gt; runApp(const ExampleApp());
+
+class ExampleApp extends StatelessWidget {
+  const ExampleApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ExamplePage(),
+    );
+  }
+}
+
+class ExamplePage extends StatelessWidget {
+  const ExamplePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(&#x27;Themes Workshop&#x27;),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.account_circle),
+            tooltip: &#x27;Account&#x27;,
+            onPressed: () {},
+          ),
+        ],
+      ),
+      body: const ExampleWidget(),
+    );
+  }
+}
+
+class ExampleWidget extends StatelessWidget {
+  const ExampleWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ElevatedButton(onPressed: () {}, child: const Text(&#x27;First&#x27;)),
+          ElevatedButton(onPressed: () {}, child: const Text(&#x27;Second&#x27;)),
+          ElevatedButton(onPressed: () {}, child: const Text(&#x27;Third&#x27;)),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+    </div>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="starter">Load DartPad</button>
+      <a class="external-dartpad" data-activity="starter" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="starter" aria-live="polite">
+        <p class="embed-status">Starter from the workshop handout. The editor loads when you request it.</p>
+      </div>
+</div>
+<div class="lab-panel"><h2>Required preparation</h2>
+  <p>Watch these three lessons before you start the workshop exercises. Start Typography 2 at 07:51 if you already know how to add images and audio as assets.</p>
+  <div class="preparation-grid">
+    <article class="preparation-video">
+      <h3>Typography 1</h3>
+      <p>Choose a Material text role and adjust a style with <code>copyWith()</code>.</p>
+      <div class="recording-player" data-player="typography" data-start="0">
+    <div class="resource-actions">
+      <button class="footer-btn secondary" type="button" data-load-recording hidden>Play here</button>
+      <a class="footer-btn ghost" data-recording="typography" data-start="0" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+    </div>
+    <div class="recording-frame-slot" data-frame-slot aria-label="Typography 1: TextTheme and Google Fonts"></div>
+  </div>
+    </article>
+    <article class="preparation-video">
+      <h3>Typography 2 · Custom fonts from assets</h3>
+      <p>Start at <strong>07:51</strong>. Bundle a font file, declare its family and weight in <code>pubspec.yaml</code>, and apply it to a widget or the app theme.</p>
+      <div class="recording-player" data-player="customFonts" data-start="471">
+    <div class="resource-actions">
+      <button class="footer-btn secondary" type="button" data-load-recording hidden>Play here</button>
+      <a class="footer-btn ghost" data-recording="customFonts" data-start="471" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+    </div>
+    <div class="recording-frame-slot" data-frame-slot aria-label="Typography 2: Custom fonts from assets"></div>
+  </div>
+      <p class="demo-note"><a data-recording="customFonts" data-start="0" target="_blank" rel="noopener" hidden>Watch from the beginning</a> for the earlier Flutter Web image and image asset examples.</p>
+    </article>
+    <article class="preparation-video">
+      <h3>Color Roles &amp; Theme Builder</h3>
+      <p>See how Material color roles are paired and how to generate and apply a color scheme.</p>
+      <div class="recording-player" data-player="colors" data-start="0">
+    <div class="resource-actions">
+      <button class="footer-btn secondary" type="button" data-load-recording hidden>Play here</button>
+      <a class="footer-btn ghost" data-recording="colors" data-start="0" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+    </div>
+    <div class="recording-frame-slot" data-frame-slot aria-label="Material 3 Color Roles and Theme Builder"></div>
+  </div>
+    </article>
+  </div>
+  <h3>Before moving on</h3>
+  <p>In your Flutter project, add one local font file, declare its family under <code>flutter.fonts</code>, and apply the family to one <code>Text</code> using <code>TextStyle(fontFamily: ...)</code>. Restart the app and check that the font still appears with your device offline.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="1" id="scope" hidden><div class="section-top"><span class="overline">STEP 02</span>
+      <span class="duration">Part 1</span></div>
+      <h1 class="section-heading" tabindex="-1">From a widget to a subtree</h1><p class="chapter-lead">Style one button, then move the same decision to the widget tree so all three buttons can share it.</p>
+<div class="lab-panel"><h2>Part 1 · Theme foundations</h2>
+  <div class="recording-player" data-player="foundations" data-start="0">
+    <div class="resource-actions">
+      <button class="footer-btn secondary" type="button" data-load-recording hidden>Play here</button>
+      <a class="footer-btn ghost" data-recording="foundations" data-start="0" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+    </div>
+    <div class="recording-frame-slot" data-frame-slot aria-label="Part 1 · Theme foundations"></div>
+  </div>
+  <h3>Chapters</h3><ol class="chapter-list"><li><strong>01:12</strong> <span>Read the starter widget structure</span>
+      <a hidden data-recording="foundations" data-start="72" target="_blank" rel="noopener">Open video</a></li><li><strong>03:01</strong> <span>Try local button styling</span>
+      <a hidden data-recording="foundations" data-start="181" target="_blank" rel="noopener">Open video</a></li><li><strong>06:09</strong> <span>Move a style to the local Theme</span>
+      <a hidden data-recording="foundations" data-start="369" target="_blank" rel="noopener">Open video</a></li><li><strong>10:03</strong> <span>Generate and compare a color scheme</span>
+      <a hidden data-recording="foundations" data-start="603" target="_blank" rel="noopener">Open video</a></li><li><strong>14:28</strong> <span>Move the theme to MaterialApp</span>
+      <a hidden data-recording="foundations" data-start="868" target="_blank" rel="noopener">Open video</a></li><li><strong>16:14</strong> <span>Try dark mode and read the active theme</span>
+      <a hidden data-recording="foundations" data-start="974" target="_blank" rel="noopener">Open video</a></li></ol></div>
+
+<div class="lab-panel"><h2>One button first</h2>
+  <ol><li>In <code>ExampleWidget</code>, add <code>style</code> to the first <code>ElevatedButton</code> only.</li><li>Run it and compare the other two buttons to the first one.</li></ol>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>First ElevatedButton · replace the first button</span><button type="button" data-copy="single-button">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="First ElevatedButton · replace the first button"><code>ElevatedButton(
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Colors.teal,
+    foregroundColor: Colors.white,
+  ),
+  onPressed: () {},
+  child: const Text(&#x27;First&#x27;),
+),</code></pre>
+    </div>
+  <h2>Move the style up</h2>
+  <ol><li>Remove the first button’s local <code>style</code>.</li><li>Wrap <code>ExampleWidget</code> in <code>Theme</code> in the <code>Scaffold.body</code>. The example below shows the complete <code>Theme</code> expression and its local variables.</li></ol>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>ExamplePage.build · define base and colors before returning the Scaffold</span><button type="button" data-copy="local-theme">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="ExamplePage.build · define base and colors before returning the Scaffold"><code>final base = Theme.of(context);
+final colors = base.colorScheme;
+
+final bodyTheme = Theme(
+  data: base.copyWith(
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: colors.primary,
+        foregroundColor: colors.onPrimary,
+      ),
+    ),
+  ),
+  child: const ExampleWidget(),
+);</code></pre>
+    </div>
+  <p>Set <code>body: bodyTheme</code> on the <code>Scaffold</code>. Use <code>Theme.of(context).copyWith(...)</code> to keep the rest of the parent theme.</p>
+</div>
+<div class="lab-panel"><h2>Compare scope</h2>
+  <p>In this diagram, change where the same button style is declared. The second route is a sibling of the first body.</p>
+  <fieldset class="segmented" data-scope-control><legend>Style location</legend>
+    <button type="button" data-scope="widget" aria-pressed="true">First widget</button>
+    <button type="button" data-scope="subtree" aria-pressed="false">Local Theme</button>
+    <button type="button" data-scope="global" aria-pressed="false">MaterialApp</button>
+  </fieldset>
+  <div class="scope-preview">
+    <div><h3>ExampleWidget</h3><div class="sample-buttons"><span data-target="first">First</span><span data-target="second">Second</span><span data-target="third">Third</span></div></div>
+    <div><h3>Other route</h3><div class="sample-buttons"><span data-target="other">Continue</span></div></div>
+  </div>
+  <p class="demo-note" data-scope-output aria-live="polite">The explicit style reaches the first button.</p>
+</div>
+<div class="check-card">
+      <h3>If a button still has its own style, which background color wins for that button?</h3><div class="answer-buttons"><button type="button" data-correct="true" aria-pressed="false">The explicit widget background</button><button type="button" data-correct="false" aria-pressed="false">The shared background always wins</button></div>
+      <p class="quiz-feedback" aria-live="polite">Choose an answer.</p>
+      <span class="answer-detail" hidden>A value supplied directly to the widget takes priority over the matching theme value.</span>
+    </div>
+<div class="lab-panel"><div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="color-scheme">Load DartPad</button>
+      <a class="external-dartpad" data-activity="color-scheme" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="color-scheme" aria-live="polite">
+        <p class="embed-status">Workshop exercise for a local Theme and scheme changes. The editor loads when you request it.</p>
+      </div></div>
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercise · Give all three buttons the same style</summary>
+
+  <ol>
+    <li>Run the starter and compare the three default buttons.</li>
+    <li>Style the first button with <code>ElevatedButton.styleFrom()</code> and compare it with the other two.</li>
+    <li>Remove the button's local <code>style</code> and wrap the whole <code>ExampleWidget</code> in a <code>Theme</code>. Use <code>ElevatedButtonThemeData</code> so all three buttons now share that style. Verify that the app bar, which sits outside the wrapper, keeps its own theme.</li>
+  </ol>
+  <p><code>ThemeData</code> stores the palette, typography and individual component defaults. The scope depends on where you supply it.</p>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=3" target="_blank" rel="noopener">Workshop handout · pp. 3–5</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="2" id="colors" hidden><div class="section-top"><span class="overline">STEP 03</span>
+      <span class="duration">Part 1</span></div>
+      <h1 class="section-heading" tabindex="-1">Set the app-wide theme</h1><p class="chapter-lead">Move from a local Theme to MaterialApp. Build light and dark schemes from the same seed and read the scheme from descendants.</p>
+<div class="lab-panel"><h2>Give each color a role</h2>
+  <p>The seed generates coordinated roles. Use <code>primary</code> for a meaningful accent, <code>onPrimary</code> for content on that accent, and <code>surface</code> with <code>onSurface</code> for a neutral area.</p>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>ExampleApp.build · replace the starter return</span><button type="button" data-copy="global-theme">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="ExampleApp.build · replace the starter return"><code>final lightScheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+);
+final darkScheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  brightness: Brightness.dark,
+);
+
+return MaterialApp(
+  debugShowCheckedModeBanner: false,
+  theme: ThemeData(colorScheme: lightScheme),
+  darkTheme: ThemeData(colorScheme: darkScheme),
+  themeMode: ThemeMode.system,
+  home: const ExamplePage(),
+);</code></pre>
+    </div>
+  <p>Email, text and button widgets can use different roles internally. A manual override can mask the change you expect from the seed.</p>
+  <ol><li>Remove the local <code>Theme</code> around <code>ExampleWidget</code>.</li>
+  <li>Switch temporarily to <code>ThemeMode.dark</code> and then <code>ThemeMode.light</code>. Compare the same screen.</li>
+  <li>To explicitly color the app bar in a test, read the active scheme inside <code>ExamplePage.build</code> and pass <code>primary</code> as the background and <code>onPrimary</code> as foreground.</li></ol>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>ExamplePage.build · read the active scheme</span><button type="button" data-copy="theme-of">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="ExamplePage.build · read the active scheme"><code>final scheme = Theme.of(context).colorScheme;
+
+// Use these in your existing AppBar:
+AppBar(
+  backgroundColor: scheme.primary,
+  foregroundColor: scheme.onPrimary,
+  title: const Text(&#x27;Themes Workshop&#x27;),
+)</code></pre>
+    </div>
+  <p><strong>Context check.</strong> Use a descendant such as <code>ExamplePage</code> or a <code>Builder</code> under a new <code>Theme</code>. A context above the new theme still sees its ancestor theme.</p>
+</div>
+<div class="lab-panel"><h2>Preview paired colors</h2>
+  <fieldset class="segmented" data-palette-control><legend>Example scheme</legend>
+    <button type="button" data-palette="light" aria-pressed="true">Light</button>
+    <button type="button" data-palette="dark" aria-pressed="false">Dark</button>
+  </fieldset>
+  <div class="role-preview" data-role-preview data-mode="light">
+    <div class="role-primary"><strong>primary</strong><span>onPrimary text</span></div>
+    <div class="role-surface"><strong>surface</strong><span>onSurface text</span></div>
+  </div>
+  <p class="demo-note">The browser swatches show role pairings. Use the Flutter exercise to see the generated palette.</p>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="global-theme">Load DartPad</button>
+      <a class="external-dartpad" data-activity="global-theme" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="global-theme" aria-live="polite">
+        <p class="embed-status">Light, dark and the active theme. The editor loads when you request it.</p>
+      </div>
+</div>
+
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercises · Compare a seed, an override, and a global theme</summary>
+
+  <h3>Start from predefined defaults</h3>
+  <p>Try <code>ThemeData.light()</code> and <code>ThemeData.dark()</code> and use <code>copyWith()</code> to change a component style. To generate colors, choose either <code>colorSchemeSeed</code> or an explicit <code>colorScheme</code> when constructing new <code>ThemeData</code>.</p>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Predefined ThemeData and generated palettes</span><button type="button" data-copy="handout-predefined">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Predefined ThemeData and generated palettes"><code>final lightBase = ThemeData.light();
+final darkBase = ThemeData.dark();
+// Each predefined theme can be customized with copyWith(...).
+
+final seeded = ThemeData(
+  colorSchemeSeed: Colors.green,
+  brightness: Brightness.light,
+);
+
+final green = ColorScheme.fromSeed(seedColor: Colors.green);
+// Replace a role with copyWith. Update its paired role if needed.
+final softerSurface = green.copyWith(
+  surface: green.surfaceContainerLow,
+  onSurface: green.onSurface,
+);
+
+final customized = ThemeData(colorScheme: softerSurface);</code></pre>
+</div>
+  <h3>Run the same exercise twice</h3>
+  <ol>
+    <li>Set the local <code>Theme</code> to use <code>ColorScheme.fromSeed(seedColor: Colors.green)</code>. Keep the existing explicit <code>elevatedButtonTheme</code> with clearly different colors, then run it.</li>
+    <li>Remove <code>elevatedButtonTheme</code> and run again. The buttons now use the Material defaults derived from the scheme. Identify what controlled the colors in each run.</li>
+    <li>Restore the button theme and move the full theme to <code>MaterialApp.theme</code>. Remove the local wrapper and check that all three buttons keep their shared style.</li>
+    <li>Try <code>ThemeMode.light</code>, <code>ThemeMode.dark</code> and <code>ThemeMode.system</code>. Inspect the active scheme from a descendant with <code>Theme.of(context)</code>. For a visible app-bar comparison, explicitly use matching <code>primary</code> and <code>onPrimary</code> roles.</li>
+  </ol>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Move localTheme to MaterialApp</span><button type="button" data-copy="handout-global-theme">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Move localTheme to MaterialApp"><code>return MaterialApp(
+  theme: localTheme,
+  darkTheme: ThemeData.dark(),
+  themeMode: ThemeMode.system,
+  home: const ExamplePage(),
+);</code></pre>
+</div>
+  <p><strong>Compare:</strong> a seed sets Material defaults, and component-specific values can override them.</p>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=5" target="_blank" rel="noopener">Workshop handout · pp. 5–9</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="3" id="icons" hidden><div class="section-top"><span class="overline">STEP 04</span>
+      <span class="duration">Part 2</span></div>
+      <h1 class="section-heading" tabindex="-1">Style icons at three levels</h1><p class="chapter-lead">Compare the style of a single Icon, the icon defaults in a subtree and the defaults in the app theme.</p>
+<div class="lab-panel"><h2>Part 2 · Styling icons</h2>
+  <div class="recording-player" data-player="icons" data-start="0">
+    <div class="resource-actions">
+      <button class="footer-btn secondary" type="button" data-load-recording hidden>Play here</button>
+      <a class="footer-btn ghost" data-recording="icons" data-start="0" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+    </div>
+    <div class="recording-frame-slot" data-frame-slot aria-label="Part 2 · Styling icons"></div>
+  </div>
+  <h3>Chapters</h3><ol class="chapter-list"><li><strong>01:01</strong> <span>Compare Icon and IconButton</span>
+      <a hidden data-recording="icons" data-start="61" target="_blank" rel="noopener">Open video</a></li><li><strong>02:55</strong> <span>Share icon styling in a subtree</span>
+      <a hidden data-recording="icons" data-start="175" target="_blank" rel="noopener">Open video</a></li><li><strong>04:48</strong> <span>Move icon defaults to ThemeData</span>
+      <a hidden data-recording="icons" data-start="288" target="_blank" rel="noopener">Open video</a></li><li><strong>05:38</strong> <span>Inspect the AppBar icons separately</span>
+      <a hidden data-recording="icons" data-start="338" target="_blank" rel="noopener">Open video</a></li></ol></div>
+
+<div class="lab-panel">
+  <h2>One icon and one action</h2>
+  <p>Use an <code>Icon</code> to display a glyph and an <code>IconButton</code> when the user should be able to activate an action. <code>onPressed: null</code> gives a disabled icon button.</p>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>Replace ExampleWidget.build’s return for this exercise</span><button type="button" data-copy="icon-body">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="Replace ExampleWidget.build’s return for this exercise"><code>return Center(
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Icon(Icons.email, color: Colors.teal, size: 36),
+      IconButton(
+        tooltip: &#x27;Language&#x27;,
+        onPressed: () {},
+        icon: const Icon(Icons.language),
+      ),
+    ],
+  ),
+);</code></pre>
+    </div>
+</div>
+<div class="lab-panel"><h2>Share the settings</h2>
+  <ol><li>Remove <code>color</code> and <code>size</code> from the email icon. Wrap the column in <code>IconTheme.merge</code>, using the settings below.</li>
+  <li>Run it. Compare the two body icons with the AppBar account icon.</li>
+  <li>Remove that wrapper. Move the same <code>IconThemeData</code> to <code>ThemeData.iconTheme</code> and compare again.</li></ol>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>IconThemeData · use it locally or globally</span><button type="button" data-copy="icon-theme">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="IconThemeData · use it locally or globally"><code>const iconDefaults = IconThemeData(
+  color: Colors.teal,
+  size: 36,
+  opacity: 0.5,
+);
+
+IconTheme.merge(data: iconDefaults, child: bodyColumn)
+// App-wide alternative: ThemeData(colorScheme: scheme, iconTheme: iconDefaults)</code></pre>
+    </div>
+  <p><strong>Inspect the result.</strong> A Material 3 <code>IconButton</code> can have a button theme of its own, and the <code>AppBar</code> can set separate action-icon defaults. If a color differs from the body icons, check those settings before changing the global icon theme.</p>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="icons">Load DartPad</button>
+      <a class="external-dartpad" data-activity="icons" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="icons" aria-live="polite">
+        <p class="embed-status">Original email, language and AppBar account icons. The editor loads when you request it.</p>
+      </div>
+</div>
+<div class="check-card">
+      <h3>Where do you set a color specifically for the AppBar action icons?</h3><div class="answer-buttons"><button type="button" data-correct="true" aria-pressed="false">AppBarThemeData.actionsIconTheme</button><button type="button" data-correct="false" aria-pressed="false">ThemeData.textTheme</button></div>
+      <p class="quiz-feedback" aria-live="polite">Choose an answer.</p>
+      <span class="answer-detail" hidden>The app bar has dedicated icon theme settings for its action icons.</span>
+    </div>
+
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercise · Compare body and AppBar icons</summary>
+
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Use IconTheme for a subtree</span><button type="button" data-copy="handout-icon-theme">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Use IconTheme for a subtree"><code>IconTheme(
+  data: const IconThemeData(
+    color: Colors.teal,
+    size: 36,
+    opacity: 0.5,
+  ),
+  child: const Icon(Icons.email),
+)</code></pre>
+</div>
+  <ol>
+    <li>Test the email <code>Icon</code> and the language <code>IconButton</code> within a local icon theme.</li>
+    <li>Move the same icon defaults to <code>MaterialApp</code> through <code>ThemeData.iconTheme</code>. Verify the body icons and inspect the account icon in the <code>AppBar</code> separately.</li>
+    <li>Compare size, opacity and color. Use <code>AppBarThemeData.actionsIconTheme</code> if the account action needs a specific style.</li>
+  </ol>
+  <p>For a single icon, size and color can be set directly. Additional options such as fill and weight depend on the icon font.</p>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=10" target="_blank" rel="noopener">Workshop handout · pp. 10–12</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="4" id="text" hidden><div class="section-top"><span class="overline">STEP 05</span>
+      <span class="duration">Recap</span></div>
+      <h1 class="section-heading" tabindex="-1">Use a Material text role</h1><p class="chapter-lead">Recall Typography 1, then use a named text role on the same screen instead of sizing individual Text widgets by hand.</p>
+<div class="lab-panel"><h2>Typography in the running app</h2>
+  <p>Pick a role for the content: <code>headlineSmall</code> for a heading, <code>bodyMedium</code> for supporting text, or <code>labelLarge</code> for a label.</p>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>Inside ExampleWidget.build</span><button type="button" data-copy="text-roles">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="Inside ExampleWidget.build"><code>final textTheme = Theme.of(context).textTheme;
+final scheme = Theme.of(context).colorScheme;
+
+return Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Text(&#x27;Themes Workshop&#x27;, style: textTheme.headlineSmall),
+    Text(&#x27;A shared Material style&#x27;, style: textTheme.bodyMedium),
+    Text(
+      &#x27;Explore the palette&#x27;,
+      style: textTheme.labelLarge?.copyWith(color: scheme.primary),
+    ),
+  ],
+);</code></pre>
+    </div>
+  <p><strong>Try it.</strong> Read a title style from the active theme and change one property using <code>copyWith</code>. Switch to dark mode and check it again.</p>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="text">Load DartPad</button>
+      <a class="external-dartpad" data-activity="text" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="text" aria-live="polite">
+        <p class="embed-status">Original typography reference. The editor loads when you request it.</p>
+      </div>
+</div>
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercise · Apply and override a type scale</summary>
+
+  <div class="lab-table" role="region" aria-label="Material 3 text roles" tabindex="0">
+    <table><thead><tr><th scope="col">Role</th><th scope="col">Large</th><th scope="col">Medium</th><th scope="col">Small</th></tr></thead><tbody><tr><th scope="row">Display</th><td><code>displayLarge</code></td><td><code>displayMedium</code></td><td><code>displaySmall</code></td></tr><tr><th scope="row">Headline</th><td><code>headlineLarge</code></td><td><code>headlineMedium</code></td><td><code>headlineSmall</code></td></tr><tr><th scope="row">Title</th><td><code>titleLarge</code></td><td><code>titleMedium</code></td><td><code>titleSmall</code></td></tr><tr><th scope="row">Body</th><td><code>bodyLarge</code></td><td><code>bodyMedium</code></td><td><code>bodySmall</code></td></tr><tr><th scope="row">Label</th><td><code>labelLarge</code></td><td><code>labelMedium</code></td><td><code>labelSmall</code></td></tr></tbody></table>
+  </div>
+  <p><code>TextStyle</code> describes one text style. <code>TextTheme</code> groups reusable styles across the app. <code>Typography().black</code> provides dark glyphs and <code>Typography().white</code> provides light glyphs. In this exercise, each light or dark theme can also start from its own <code>ThemeData.textTheme</code>.</p>
+  <p>Use <code>apply()</code> to make a shared adjustment across styles. Use <code>copyWith()</code> to replace a specific role, then read that role with <code>Theme.of(context).textTheme</code>.</p>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Build shared TextTheme styles</span><button type="button" data-copy="handout-text-apply">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Build shared TextTheme styles"><code>final base = ThemeData(colorScheme: scheme);
+final adjusted = base.textTheme.apply(
+  displayColor: scheme.onSurface,
+  bodyColor: scheme.onSurface,
+);
+
+final theme = base.copyWith(
+  textTheme: adjusted.copyWith(
+    displayLarge: adjusted.displayLarge?.copyWith(
+      fontWeight: FontWeight.bold,
+      letterSpacing: 0.8,
+    ),
+  ),
+);</code></pre>
+</div>
+  <ol><li>In the handout exercise, try <code>Typography().black</code> as the starting text theme in light mode, then use <code>apply()</code> and <code>copyWith()</code>.</li>
+  <li>Read the result in a <code>Text</code>. Compare it with an unstyled text widget and a button label. Material widgets can pick text roles from the theme, while a plain <code>Text</code> inherits the nearest <code>DefaultTextStyle</code>.</li>
+  <li>Switch to dark mode with the adapted example above and verify readability.</li></ol>
+  <p><a href="https://m3.material.io/styles/typography/type-scale-tokens" target="_blank" rel="noopener">Material 3 type scale</a></p>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=13" target="_blank" rel="noopener">Workshop handout · pp. 13–15</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="5" id="button-states" hidden><div class="section-top"><span class="overline">STEP 06</span>
+      <span class="duration">Part 3</span></div>
+      <h1 class="section-heading" tabindex="-1">Style buttons by state</h1><p class="chapter-lead">Use styleFrom for simple values and a resolver when a value should change with the interaction state.</p>
+<div class="lab-panel"><h2>Part 3 · Styling buttons</h2>
+  <div class="recording-player" data-player="buttons" data-start="0">
+    <div class="resource-actions">
+      <button class="footer-btn secondary" type="button" data-load-recording hidden>Play here</button>
+      <a class="footer-btn ghost" data-recording="buttons" data-start="0" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+    </div>
+    <div class="recording-frame-slot" data-frame-slot aria-label="Part 3 · Styling buttons"></div>
+  </div>
+  <h3>Chapters</h3><ol class="chapter-list"><li><strong>03:19</strong> <span>Resolve a value from interaction states</span>
+      <a hidden data-recording="buttons" data-start="199" target="_blank" rel="noopener">Open video</a></li><li><strong>05:01</strong> <span>Configure the ElevatedButton theme</span>
+      <a hidden data-recording="buttons" data-start="301" target="_blank" rel="noopener">Open video</a></li><li><strong>15:06</strong> <span>Share the style with OutlinedButton</span>
+      <a hidden data-recording="buttons" data-start="906" target="_blank" rel="noopener">Open video</a></li><li><strong>20:32</strong> <span>Preview input styling for self-study</span>
+      <a hidden data-recording="buttons" data-start="1232" target="_blank" rel="noopener">Open video</a></li><li><strong>22:05</strong> <span>Style the AppBar</span>
+      <a hidden data-recording="buttons" data-start="1325" target="_blank" rel="noopener">Open video</a></li></ol></div>
+
+<div class="lab-panel"><h2>What is Flutter passing?</h2>
+  <p>The resolver gets a <code>Set&lt;WidgetState&gt;</code>. More than one state can be active, so the order of checks defines the priority. A regular enabled button has no <code>disabled</code> state.</p>
+  <div class="option-grid"><article><h3>Same value across states</h3><p>Use <code>WidgetStateProperty.all(value)</code> when the property expects a state property and the value should be constant.</p></article>
+  <article><h3>Value changes with state</h3><p>Use <code>resolveWith</code> for a rule. Return <code>null</code> to allow the button’s remaining style layers or defaults to supply that property.</p></article></div>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>Shared function · put it above ExampleApp or after the classes</span><button type="button" data-copy="state-resolver">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="Shared function · put it above ExampleApp or after the classes"><code>Color? resolveButtonOverlay(
+  Set&lt;WidgetState&gt; states,
+  ColorScheme scheme,
+) {
+  if (states.contains(WidgetState.disabled)) return null;
+  if (states.contains(WidgetState.pressed)) {
+    return scheme.primary.withValues(alpha: 0.18);
+  }
+  if (states.contains(WidgetState.hovered)) {
+    return scheme.primary.withValues(alpha: 0.10);
+  }
+  if (states.contains(WidgetState.focused)) {
+    return scheme.primary.withValues(alpha: 0.12);
+  }
+  return null;
+}</code></pre>
+    </div>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>ExampleApp.build · use the active scheme to build the style</span><button type="button" data-copy="elevated-theme">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="ExampleApp.build · use the active scheme to build the style"><code>final style = ElevatedButton.styleFrom(
+  backgroundColor: scheme.primaryContainer,
+  foregroundColor: scheme.onPrimaryContainer,
+).copyWith(
+  overlayColor: WidgetStateProperty.resolveWith&lt;Color?&gt;(
+    (states) =&gt; resolveButtonOverlay(states, scheme),
+  ),
+  textStyle: WidgetStateProperty.resolveWith&lt;TextStyle?&gt;(
+    (states) =&gt; states.contains(WidgetState.pressed)
+        ? const TextStyle(fontWeight: FontWeight.bold)
+        : null,
+  ),
+);
+
+// In ThemeData:
+elevatedButtonTheme: ElevatedButtonThemeData(style: style),</code></pre>
+    </div>
+</div>
+<div class="lab-panel">
+  <h2>Test the rule</h2>
+  <fieldset class="segmented" data-state-control><legend>Choose the active state set</legend>
+    <button type="button" data-states="" aria-pressed="true">Resting</button>
+    <button type="button" data-states="hovered" aria-pressed="false">Hovered</button>
+    <button type="button" data-states="focused" aria-pressed="false">Focused</button>
+    <button type="button" data-states="hovered pressed" aria-pressed="false">Hover + Press</button>
+    <button type="button" data-states="disabled" aria-pressed="false">Disabled</button>
+  </fieldset>
+  <div class="state-stage"><span class="state-example" data-state-button>Preview</span><pre aria-live="polite" data-state-result>states = {}
+overlayColor = null (use default styling)</pre></div>
+  <p class="demo-note">These controls simulate the resolver so phone users can test hovered and focused states too.</p>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="button-states">Load DartPad</button>
+      <a class="external-dartpad" data-activity="button-states" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="button-states" aria-live="polite">
+        <p class="embed-status">Original button style exercise. The editor loads when you request it.</p>
+      </div>
+</div>
+<div class="check-card">
+      <h3>Hovered and pressed are active together. Which branch runs in this example?</h3><div class="answer-buttons"><button type="button" data-correct="false" aria-pressed="false">Hovered</button><button type="button" data-correct="true" aria-pressed="false">Pressed</button><button type="button" data-correct="false" aria-pressed="false">Both branches apply</button></div>
+      <p class="quiz-feedback" aria-live="polite">Choose an answer.</p>
+      <span class="answer-detail" hidden>The pressed condition is checked first and returns immediately.</span>
+    </div>
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercise · Configure all four button style values</summary>
+
+  <p>Start with <code>ElevatedButton.styleFrom()</code> for simple settings. In the handout exercise, build <code>ButtonStyle()</code> directly and set <code>backgroundColor</code>, <code>foregroundColor</code>, <code>overlayColor</code> and <code>textStyle</code>.</p>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Constant button colors for the exercise</span><button type="button" data-copy="handout-state-all">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Constant button colors for the exercise"><code>final fixedStyle = ButtonStyle(
+  backgroundColor: WidgetStatePropertyAll&lt;Color&gt;(scheme.primary),
+  foregroundColor: WidgetStatePropertyAll&lt;Color&gt;(scheme.onPrimary),
+);</code></pre>
+</div>
+  <p><code>WidgetStateProperty.all(value)</code> also returns the same value for every state. Use the fixed colors to compare the enabled states. To keep themed disabled colors, use the <code>styleFrom()</code> example above or provide separate disabled values.</p>
+  <ol>
+    <li>Combine the fixed background and foreground with the shared overlay resolver shown above.</li>
+    <li>Try hovered, focused and pressed. Check that pressing the button can make the label bold.</li>
+    <li>Set one button's <code>onPressed</code> to <code>null</code> and inspect the disabled appearance. The resolver receives a set which may also contain states such as <code>dragged</code> for widgets that support them.</li>
+  </ol>
+  <p><a href="https://m3.material.io/foundations/interaction/states/overview" target="_blank" rel="noopener">Material interaction states</a></p>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=16" target="_blank" rel="noopener">Workshop handout · pp. 16–18</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="6" id="button-reuse" hidden><div class="section-top"><span class="overline">STEP 07</span>
+      <span class="duration">Part 3</span></div>
+      <h1 class="section-heading" tabindex="-1">Reuse the behavior across buttons</h1><p class="chapter-lead">Share a resolver between ElevatedButton and OutlinedButton. Keep every button family’s visual role recognizable.</p>
+<div class="lab-panel">
+  <h2>Share the state rules</h2>
+  <p>Declare the resolver once, then supply it to both button themes. Give the outlined button its own border and foreground, and let the text button keep its lower emphasis.</p>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>ExampleApp · ThemeData fields</span><button type="button" data-copy="button-families">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="ExampleApp · ThemeData fields"><code>final overlay = WidgetStateProperty.resolveWith&lt;Color?&gt;(
+  (states) =&gt; resolveButtonOverlay(states, scheme),
+);
+final pressedText = WidgetStateProperty.resolveWith&lt;TextStyle?&gt;(
+  (states) =&gt; states.contains(WidgetState.pressed)
+      ? const TextStyle(fontWeight: FontWeight.bold)
+      : null,
+);
+
+final theme = ThemeData(
+  colorScheme: scheme,
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: scheme.primaryContainer,
+      foregroundColor: scheme.onPrimaryContainer,
+    ).copyWith(overlayColor: overlay, textStyle: pressedText),
+  ),
+  outlinedButtonTheme: OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      side: BorderSide(color: scheme.outline),
+    ).copyWith(overlayColor: overlay, textStyle: pressedText),
+  ),
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(foregroundColor: scheme.primary),
+  ),
+);</code></pre>
+    </div>
+  <p><strong>Try it.</strong> Place an <code>ElevatedButton</code>, <code>OutlinedButton</code> and <code>TextButton</code> together. Test on touch or desktop, then set one <code>onPressed</code> to <code>null</code> to verify the disabled state.</p>
+  <p>Continue with the handout exercise below to practice sharing the same rules through reusable classes.</p>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="button-reuse">Load DartPad</button>
+      <a class="external-dartpad" data-activity="button-reuse" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="button-reuse" aria-live="polite">
+        <p class="embed-status">Original ElevatedButton, OutlinedButton and TextButton comparison. The editor loads when you request it.</p>
+      </div>
+</div>
+
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercise · Reuse WidgetStateProperty classes</summary>
+
+  <p>Try <code>OutlinedButton.styleFrom()</code> with a foreground and a two-pixel border, then build a <code>ButtonStyle</code> directly. Declare the two reusable classes below and use the same instances in both themes. Keep <code>resolveButtonOverlay</code> from the previous step.</p>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Share the PDF’s resolver classes</span><button type="button" data-copy="handout-button-classes">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Share the PDF’s resolver classes"><code>class ButtonOverlayColor implements WidgetStateProperty&lt;Color?&gt; {
+  const ButtonOverlayColor(this.scheme);
+
+  final ColorScheme scheme;
+
+  @override
+  Color? resolve(Set&lt;WidgetState&gt; states) {
+    return resolveButtonOverlay(states, scheme);
+  }
+}
+
+class ButtonTextStyle implements WidgetStateProperty&lt;TextStyle?&gt; {
+  const ButtonTextStyle();
+
+  @override
+  TextStyle? resolve(Set&lt;WidgetState&gt; states) {
+    return states.contains(WidgetState.pressed)
+        ? const TextStyle(fontWeight: FontWeight.bold)
+        : null;
+  }
+}</code></pre>
+</div>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Reuse the two resolver instances</span><button type="button" data-copy="handout-reuse-classes">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Reuse the two resolver instances"><code>final overlay = ButtonOverlayColor(scheme);
+const pressedText = ButtonTextStyle();
+
+final theme = ThemeData(
+  colorScheme: scheme,
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: scheme.primaryContainer,
+      foregroundColor: scheme.onPrimaryContainer,
+    ).copyWith(overlayColor: overlay, textStyle: pressedText),
+  ),
+  outlinedButtonTheme: OutlinedButtonThemeData(
+    style: ButtonStyle(
+      foregroundColor: WidgetStatePropertyAll&lt;Color&gt;(scheme.primary),
+      side: WidgetStatePropertyAll&lt;BorderSide&gt;(
+        BorderSide(color: scheme.outline, width: 2),
+      ),
+      overlayColor: overlay,
+      textStyle: pressedText,
+    ),
+  ),
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(foregroundColor: scheme.primary),
+  ),
+);</code></pre>
+</div>
+  <p>Run the three button types together. Compare the shared overlay and pressed label on the elevated and outlined buttons, then check the text button's <code>styleFrom()</code> configuration.</p>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=19" target="_blank" rel="noopener">Workshop handout · pp. 19–21</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="7" id="inputs" hidden><div class="section-top"><span class="overline">STEP 08</span>
+      <span class="duration">Self-study</span></div>
+      <h1 class="section-heading" tabindex="-1">Style form inputs</h1><p class="chapter-lead">Use input themes to compare the visual states of a TextField. This exercise is independent of validation and form submission.</p>
+<div class="lab-panel"><h2>See each boundary state</h2>
+  <div class="lab-table"><table><thead><tr><th scope="col">Try this</th><th scope="col">Theme field</th></tr></thead><tbody>
+    <tr><td>Leave an enabled input unfocused</td><td><code>enabledBorder</code></td></tr>
+    <tr><td>Focus an enabled input</td><td><code>focusedBorder</code></td></tr>
+    <tr><td>Show an error without focus</td><td><code>errorBorder</code></td></tr>
+    <tr><td>Focus an input showing an error</td><td><code>focusedErrorBorder</code></td></tr>
+    <tr><td>Set <code>enabled: false</code></td><td><code>disabledBorder</code></td></tr>
+  </tbody></table></div>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>ThemeData · inputDecorationTheme and textSelectionTheme</span><button type="button" data-copy="input-theme">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="ThemeData · inputDecorationTheme and textSelectionTheme"><code>OutlineInputBorder outline(Color color, {double width = 1}) =&gt;
+    OutlineInputBorder(borderSide: BorderSide(color: color, width: width));
+
+final theme = ThemeData(
+  colorScheme: scheme,
+  inputDecorationTheme: InputDecorationThemeData(
+    enabledBorder: outline(scheme.outline),
+    focusedBorder: outline(scheme.primary, width: 2),
+    errorBorder: outline(scheme.error),
+    focusedErrorBorder: outline(scheme.error, width: 2),
+    disabledBorder: outline(scheme.outlineVariant),
+  ),
+  textSelectionTheme: TextSelectionThemeData(
+    cursorColor: scheme.primary,
+    selectionColor: scheme.primary.withValues(alpha: 0.24),
+    selectionHandleColor: scheme.primary,
+  ),
+);</code></pre>
+    </div>
+  <p><strong>Try it.</strong> Add three <code>TextField</code> widgets: one regular, one with an <code>InputDecoration(errorText: 'Example error')</code> and one disabled. Focus and unfocus each, then select some text in the first field.</p>
+  <details><summary>Extension from the handout</summary><p>For a state-aware outline in a single property, inspect <a href="https://api.flutter.dev/flutter/material/WidgetStateInputBorder-class.html" target="_blank" rel="noopener">WidgetStateInputBorder</a>. Compare it to the explicit borders you already tested.</p></details>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="inputs">Load DartPad</button>
+      <a class="external-dartpad" data-activity="inputs" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="inputs" aria-live="polite">
+        <p class="embed-status">Original input and selection exercise. The editor loads when you request it.</p>
+      </div>
+</div>
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercise · Try a state-aware border and text selection</summary>
+
+  <p>Use the five specific borders above for the first run. Then replace that input decoration theme with the single state-aware <code>border</code> below. Keep <code>textSelectionTheme</code> on <code>ThemeData</code>.</p>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>InputDecorationThemeData · appearance and one state-aware border</span><button type="button" data-copy="handout-state-input">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="InputDecorationThemeData · appearance and one state-aware border"><code>final decoration = InputDecorationThemeData(
+  errorStyle: const TextStyle(fontStyle: FontStyle.italic),
+  floatingLabelStyle: TextStyle(
+    fontWeight: FontWeight.bold,
+    color: scheme.primary,
+  ),
+  hintStyle: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
+  suffixIconColor: scheme.primary,
+  border: WidgetStateInputBorder.resolveWith((states) {
+    final focused = states.contains(WidgetState.focused);
+    final disabled = states.contains(WidgetState.disabled);
+    final error = states.contains(WidgetState.error);
+    final color = disabled
+        ? scheme.outlineVariant
+        : error
+            ? scheme.error
+            : focused
+                ? scheme.primary
+                : scheme.outline;
+    return OutlineInputBorder(
+      borderSide: BorderSide(color: color, width: focused ? 2 : 1),
+    );
+  }),
+);</code></pre>
+</div>
+  <p>State-aware types such as <code>WidgetStateColor</code>, <code>WidgetStateBorderSide</code>, <code>WidgetStateInputBorder</code>, and <code>WidgetStateTextStyle</code> let supported fields resolve values from states. For ordinary inputs, <code>border</code> sets the border shape. A supported state-aware border can also supply the color and width.</p>
+  <ol><li>Use an input with <code>labelText</code>, <code>hintText</code> and a <code>suffixIcon</code>. Focus and unfocus a regular input and one with an error. Check both against a disabled input.</li>
+  <li>Type and select some text to see the cursor, selection highlight, and selection handles where the platform displays them.</li></ol>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=22" target="_blank" rel="noopener">Workshop handout · pp. 22–25</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="8" id="screens" hidden><div class="section-top"><span class="overline">STEP 09</span>
+      <span class="duration">Self-study</span></div>
+      <h1 class="section-heading" tabindex="-1">Theme the screen structure</h1><p class="chapter-lead">Set defaults for the page surface and the AppBar. Then test the scrolled-under state with a real scrollable body.</p>
+<div class="lab-panel"><h2>Start with theme defaults</h2>
+  <div class="inline-code-box">
+      <div class="lab-codebar"><span>ThemeData · scaffold and app bar fields</span><button type="button" data-copy="appbar-theme">Copy code</button></div>
+      <pre class="code-sample" tabindex="0" aria-label="ThemeData · scaffold and app bar fields"><code>final theme = ThemeData(
+  colorScheme: scheme,
+  scaffoldBackgroundColor: scheme.surface,
+  appBarTheme: AppBarThemeData(
+    foregroundColor: scheme.onSurface,
+    actionsIconTheme: IconThemeData(color: scheme.primary),
+    backgroundColor: WidgetStateColor.resolveWith((states) {
+      return states.contains(WidgetState.scrolledUnder)
+          ? scheme.surfaceContainerHigh
+          : scheme.surface;
+    }),
+    surfaceTintColor: Colors.transparent,
+  ),
+);</code></pre>
+    </div>
+  <ol><li>Remove any explicit <code>backgroundColor</code> from your existing <code>AppBar</code> so the theme can supply it.</li>
+    <li>For the body, use <code>ListView.builder</code> with at least 20 items. Scroll until content moves under the bar and compare the background.</li>
+    <li>Check that the action-icon color comes from the app bar theme and compare light with dark mode.</li></ol>
+  <p class="source-note">The recorded example uses an earlier theme declaration. This codelab uses the current <code>AppBarThemeData</code> type.</p>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="screens">Load DartPad</button>
+      <a class="external-dartpad" data-activity="screens" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="screens" aria-live="polite">
+        <p class="embed-status">Original Scaffold and scrolled-under AppBar exercise. The editor loads when you request it.</p>
+      </div>
+</div>
+
+<div class="lab-panel handout-practice">
+  <details><summary>Handout exercise · Compare the local screen and global AppBar</summary>
+
+  <p>First test <code>Scaffold.backgroundColor</code> locally. Remove the local argument and set <code>ThemeData.scaffoldBackgroundColor</code> to use the same default across screens.</p>
+  <div class="inline-code-box">
+  <div class="lab-codebar"><span>Try a local Scaffold override</span><button type="button" data-copy="handout-local-scaffold">Copy code</button></div>
+  <pre class="code-sample" tabindex="0" aria-label="Try a local Scaffold override"><code>return Scaffold(
+  backgroundColor: scheme.surfaceContainerLow,
+  appBar: AppBar(title: const Text(&#x27;Themes Workshop&#x27;)),
+  body: ListView.builder(
+    itemCount: 24,
+    itemBuilder: (context, index) =&gt; ListTile(
+      title: Text(&#x27;Item ${index + 1}&#x27;),
+    ),
+  ),
+);</code></pre>
+</div>
+  <p>Try <code>elevation</code> and <code>centerTitle</code> in <code>AppBarThemeData</code>. Keep the theme's foreground, action icons and state-aware background. Apply the same app-bar defaults to two screens and scroll the list to trigger <code>WidgetState.scrolledUnder</code>.</p>
+
+  <p class="source-note"><a href="resources/themes-workshop.pdf#page=26" target="_blank" rel="noopener">Workshop handout · pp. 26–27</a></p>
+  </details>
+</div>
+</section>
+<section class="lesson-step" data-step="9" id="check" hidden><div class="section-top"><span class="overline">STEP 10</span>
+      <span class="duration">Verify</span></div>
+      <h1 class="section-heading" tabindex="-1">Check your themed screen</h1><p class="chapter-lead">Use these checks on your own screen before you add more component overrides.</p>
+<div class="lab-panel">
+  <h2>What should be visible?</h2>
+  <ul class="verification-list">
+    <li>One light and one dark scheme generated from the same seed.</li>
+    <li>A component that inherits the app-wide theme and a deliberate local override.</li>
+    <li>A text role used from <code>Theme.of(context).textTheme</code>.</li>
+    <li>A bundled font declared in <code>pubspec.yaml</code> and applied to one text widget.</li>
+    <li>An icon action with a tooltip and a button with a visible state change.</li>
+    <li>Readable content in both light and dark themes.</li>
+  </ul>
+  <details><summary>Finished example · open after your attempt</summary>
+  <p>Compare the themed screen with your work. The file runs in a Flutter project without third-party packages.</p>
+  <p><a href="examples/reference.dart" download="main.dart">Download the finished main.dart</a></p></details>
+  <div class="lab-actions">
+      <button type="button" class="load-dartpad" data-activity="final-gallery">Load DartPad</button>
+      <a class="external-dartpad" data-activity="final-gallery" href="https://dartpad.dev/" target="_blank" rel="noopener">Open in DartPad</a>
+      </div>
+      <div class="embed-slot" data-activity="final-gallery" aria-live="polite">
+        <p class="embed-status">The handout’s final ColorScheme-only comparison. The editor loads when you request it.</p>
+      </div>
+</div>
+<div class="check-card">
+      <h3>Why might changing the app seed leave one button’s background unchanged?</h3><div class="answer-buttons"><button type="button" data-correct="true" aria-pressed="false">The button has an explicit style for that background</button><button type="button" data-correct="false" aria-pressed="false">ColorScheme applies only to text</button></div>
+      <p class="quiz-feedback" aria-live="polite">Choose an answer.</p>
+      <span class="answer-detail" hidden>A widget-level value takes priority for that property. Check the widget, its nearest component theme and then the app theme.</span>
+    </div>
+<div class="lab-panel"><h2>References</h2>
+  <ul>
+    <li><a href="resources/themes-workshop.pdf">Original workshop handout</a></li>
+    <li><a href="https://docs.flutter.dev/cookbook/design/themes" target="_blank" rel="noopener">Flutter guide to themes</a></li>
+    <li><a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html" target="_blank" rel="noopener">ColorScheme</a> and <a href="https://api.flutter.dev/flutter/widgets/WidgetStateProperty-class.html" target="_blank" rel="noopener">WidgetStateProperty</a></li>
+    <li><a href="https://material-foundation.github.io/material-theme-builder/" target="_blank" rel="noopener">Material Theme Builder</a></li>
+  </ul>
+</div>
+<div class="lab-panel" id="handout-map">
+  <h2>Workshop handout map</h2>
+  <p>Use the page links to revisit the source and choose the matching codelab step for its exercise.</p>
+  <div class="lab-table" role="region" aria-label="PDF pages and codelab steps" tabindex="0"><table>
+    <thead><tr><th scope="col">Handout pages</th><th scope="col">Codelab step</th></tr></thead>
+    <tbody><tr><td><a href="resources/themes-workshop.pdf#page=3" target="_blank" rel="noopener">pp. 3–4</a></td><td><a href="#scope">Introduction and local Theme</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=5" target="_blank" rel="noopener">pp. 5–9</a></td><td><a href="#colors">ThemeData, ColorScheme, global style and dark mode</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=10" target="_blank" rel="noopener">pp. 10–12</a></td><td><a href="#icons">Icon, IconTheme and AppBar actions</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=13" target="_blank" rel="noopener">pp. 13–15</a></td><td><a href="#text">TextStyle, TextTheme, type scale and customization</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=16" target="_blank" rel="noopener">pp. 16–18</a></td><td><a href="#button-states">ElevatedButton and interaction states</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=19" target="_blank" rel="noopener">pp. 19–21</a></td><td><a href="#button-reuse">Reuse button rules across button types</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=22" target="_blank" rel="noopener">pp. 22–25</a></td><td><a href="#inputs">Inputs, borders and selection</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=26" target="_blank" rel="noopener">pp. 26–27</a></td><td><a href="#screens">Scaffold and AppBar</a></td></tr>
+<tr><td><a href="resources/themes-workshop.pdf#page=28" target="_blank" rel="noopener">p. 28</a></td><td><a href="#check">Final comparison and next steps</a></td></tr></tbody>
+  </table></div>
+  <p>Finish by opening the final DartPad comparison and inspecting the same widgets with a shared <code>ColorScheme</code>. For your next experiment, generate a scheme in Material Theme Builder and compare it with <code>ColorScheme.fromSeed()</code>.</p>
+</div>
+<div class="completion-message" hidden id="completionMessage"><h3>Workshop complete</h3><p>You applied the same theme at different scopes and tested an interactive style.</p></div>
+</section><footer aria-label="Lesson navigation" class="footer-controls">
+<div class="footer-left"><span id="footerStep">Section 1 of 10</span><span class="footer-subtitle">Self-paced ·
+              resume anytime</span></div>
+<div class="footer-actions"><button class="footer-btn ghost" id="previousButton" type="button">Previous</button><button class="footer-btn secondary" id="markButton" type="button">✓ Mark
+              completed</button><button class="footer-btn primary" id="nextButton" type="button">Next</button></div>
+</footer></main>
+  <footer class="small-note course-footer">SICT235 · PDB2 · 2026–2027 · Flutter Themes Workshop</footer>
+  </div></div></body></html>

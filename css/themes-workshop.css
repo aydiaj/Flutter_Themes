@@ -1,0 +1,82 @@
+/* Workshop additions on top of the SICT235 Codelab 07–08 shell. */
+[hidden] { display: none !important; }
+:where(button, a, summary):focus-visible { outline: 3px solid var(--blue2); outline-offset: 3px; }
+.nav-group { display: block; padding: 12px 12px 4px; color: #adc4dc; font-size: .75rem; font-weight: 800; letter-spacing: .06em; }
+.sidebar .step-nav-text small { font-size: .76rem; }
+.lesson-step p, .lesson-step li { font-size: 1rem; }
+.lesson-step p { text-align: justify; }
+.lesson-step .hero p, .lesson-step .chapter-lead, .lesson-step .demo-note, .lesson-step .quiz-feedback { text-align: start; }
+.lesson-step .chapter-lead { color: var(--muted); max-width: 70ch; margin-bottom: 22px; }
+.learning-card, .concept-card, .lab-panel { min-width: 0; }
+.learning-grid.essential .learning-card { border-top: 3px solid var(--blue2); }
+.learning-grid.essential .learning-card + .learning-card { border-top-color: var(--mint); }
+.learning-card h3 { margin-top: 0; }
+.lab-panel { margin: 20px 0; padding: clamp(16px, 3vw, 26px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.lab-panel h2:first-child, .lab-panel h3:first-child { margin-top: 0; }
+.lab-panel > :last-child { margin-bottom: 0; }
+.lab-panel details { padding: 10px 14px; margin: 16px 0; border-radius: 10px; background: var(--paper2); border: 1px solid var(--line); }
+.lab-panel summary { font-weight: 700; cursor: pointer; }
+.lab-panel details p { margin-bottom: 2px; }
+.lab-codebar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; padding: 9px 14px; background: var(--navy2); color: #eff9ff; font-size: .91rem; }
+.lab-codebar button { background: transparent; color: #eff9ff; border: 1px solid #7cabc4; border-radius: 7px; padding: 6px 10px; font: inherit; cursor: pointer; }
+.inline-code-box { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; margin: 16px 0; }
+.inline-code-box pre { color: var(--code-text); background: var(--code); overflow: auto; max-height: 400px; margin: 0; border-radius: 0; padding: 16px; }
+.inline-code-box pre code { font-size: .88rem; line-height: 1.65; }
+.resource-actions, .lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0; }
+.resource-actions:empty, .resource-actions:not(:has(> :not([hidden]))) { display: none; }
+.resource-actions a { text-decoration: none; }
+.lab-actions button { background: var(--navy2); border: 1px solid var(--navy2); color: #fff; border-radius: 8px; padding: 8px 14px; font: inherit; font-size: .9rem; cursor: pointer; }
+.lab-actions button:disabled { opacity: .75; cursor: default; }
+.embed-slot { overflow: hidden; min-width: 0; }
+.embed-slot iframe { display: block; width: 100%; min-height: 500px; border: 0; }
+.embed-status { color: var(--muted); }
+.segmented { display: flex; gap: 8px; flex-wrap: wrap; border: 0; padding: 5px 0 14px; margin: 0; }
+.segmented legend { font-weight: 700; padding: 0; }
+.segmented button { font: inherit; font-weight: 650; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 7px 11px; cursor: pointer; }
+.segmented button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
+.scope-preview, .role-preview, .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.scope-preview > div, .option-grid > article { min-width: 0; padding: 14px; background: var(--paper2); border: 1px solid var(--line); border-radius: 12px; }
+.scope-preview h3, .option-grid h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.sample-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.sample-buttons span { padding: 5px 12px; border-radius: 999px; background: #f0eaf5; color: #413050; font-weight: 700; }
+.sample-buttons .is-styled { background: #006b62; color: #fff; }
+.demo-note, .source-note { color: var(--muted); }
+.role-preview > div { min-width: 0; display: grid; gap: 3px; padding: 16px; border-radius: 12px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.role-primary { background: #006b60; color: #fff; }
+.role-surface { background: #f4faf8; color: #172522; }
+.role-preview[data-mode=dark] .role-primary { background: #7dd8c8; color: #00231f; }
+.role-preview[data-mode=dark] .role-surface { background: #172522; color: #d9eae4; }
+.state-stage { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 15px; background: var(--paper2); border-radius: 12px; }
+.state-stage pre { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; flex: 1 1 245px; padding: 11px; margin: 0; }
+.state-example { background: #a4e8d9; color: #06372d; padding: 7px 18px; border-radius: 999px; font-size: 1rem; }
+.state-example.hovered { background: #87d0bf; }
+.state-example.focused { box-shadow: 0 0 0 3px var(--blue); }
+.state-example.pressed { background: #69b8a8; font-weight: 800; }
+.state-example.disabled { background: #e2e8e8; color: #536268; }
+.chapter-list { padding-inline-start: 1.3rem; }
+.chapter-list li { margin: 8px 0; }
+.chapter-list strong { display: inline-block; min-width: 3.5rem; font-variant-numeric: tabular-nums; }
+.chapter-list a { display: inline-block; margin-inline-start: .65rem; }
+.lab-table { overflow: auto; margin: 16px 0; }
+.lab-table table { width: 100%; border-collapse: collapse; }
+.lab-table td, .lab-table th { border: 1px solid var(--line); padding: 9px 12px; text-align: start; }
+.lab-table th { background: var(--paper2); }
+.course-footer { padding: 20px 28px; text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 550px) {
+  .scope-preview, .option-grid { grid-template-columns: 1fr; }
+  .lab-panel { border-radius: 13px; }
+  .lab-codebar { gap: 6px; padding: 8px 10px; }
+  .lab-panel .resource-actions { align-items: flex-start; }
+  .lab-table td, .lab-table th { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (min-width: 860px) {
+  .s06-hero .hero-copy { max-width: 47%; }
+}
+
+.preparation-grid { display: grid; gap: 14px; }
+.preparation-video { background: var(--paper2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.preparation-video > :last-child { margin-bottom: 0; }
+.recording-frame-slot:empty { display: none; }
+.recording-frame-slot iframe { display: block; border: 0; width: 100%; aspect-ratio: 16 / 9; background: #101c32; border-radius: 10px; margin: 12px 0 16px; }
+.recording-player [data-load-recording]:disabled { opacity: .75; cursor: default; }
